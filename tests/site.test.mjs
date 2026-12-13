@@ -45,7 +45,7 @@ test('styles.css supports responsive layout, dark mode, and reduced motion', asy
   assert.match(css, /prefers-reduced-motion/);
 });
 
-test('profile README lists tech stack, projects, and contact links', async () => {
+test('profile README lists tech stack, projects, contact links, and local activity SVGs', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   for (const needle of [
     'https://maxma615.github.io/maxma615/',
@@ -54,10 +54,15 @@ test('profile README lists tech stack, projects, and contact links', async () =>
     'D-Robotics/rdk-skills',
     'maxma615/yolo26-detect-depth-demo',
     'mailto:machao04615@gmail.com',
-    'https://space.bilibili.com/1502198730'
+    'https://space.bilibili.com/1502198730',
+    'assets/activity-graph-dark.svg',
+    'assets/activity-graph-light.svg'
   ]) {
     assert.ok(readme.includes(needle), `README missing: ${needle}`);
   }
+  assert.doesNotMatch(readme, /github-readme-activity-graph\.vercel\.app/);
+  await assert.doesNotReject(access(new URL('../assets/activity-graph-light.svg', import.meta.url)));
+  await assert.doesNotReject(access(new URL('../assets/activity-graph-dark.svg', import.meta.url)));
 });
 
 test('deployment workflow uploads and deploys the portfolio root', async () => {

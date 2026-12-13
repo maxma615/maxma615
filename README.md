@@ -59,4 +59,12 @@
 
 ## 📈 Activity
 
-[![Max Ma's GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=maxma615&theme=github-compact&hide_border=true)](https://github.com/maxma615)
+<p align="center">
+  <a href="https://github.com/maxma615">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/activity-graph-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/activity-graph-light.svg" />
+      <img src="assets/activity-graph-light.svg" width="100%" alt="Max Ma's GitHub contribution activity" />
+    </picture>
+  </a>
+</p>
