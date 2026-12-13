@@ -1,117 +1,188 @@
-// Current role confirmed in October 2026; internship project records remain a September 2025 snapshot.
 export const portfolioData = {
-  asOf: '2026.10',
+  asOf: '2026.12',
   profile: {
     name: 'Max Ma',
-    role: '边缘计算 · 端侧 AI',
-    location: '模型部署 / 开源实践',
-    intro: '我主要做边缘计算与端侧 AI，关注模型量化、设备上的推理验证，以及计算机视觉应用。喜欢把模型放到真实设备上，调通从输入到结果的完整流程。',
-    bio: '2022 年进入杭州电子科技大学学习智能科学与技术。现在主要围绕 RDK 平台做模型部署、应用实践与开源技术分享。',
-    github: 'https://github.com/maxma615'
-  },
-  highlights: [
-    { value: 'RDK S100 / X5', label: '边缘端模型与应用' },
-    { value: 'BPU / Model Zoo', label: '量化部署与精度验证' },
-    { value: 'ROS / ROS 2', label: '设备接入与应用集成' }
-  ],
-  experience: [
-    {
-      period: '现在',
-      title: '地平线-地瓜机器人',
-      role: '开源技术生态专家',
-      details: []
+    avatar: 'https://avatars.githubusercontent.com/u/104949824?v=4',
+    role: {
+      zh: '开源技术生态专家',
+      en: 'Open Source Ecosystem Specialist'
     },
-    {
-      period: '2025',
-      title: '地瓜机器人 D-Robotics',
-      role: '机器人应用开发实习生 · 开发者生态部',
-      details: [
-        '参与 RDK S100 模型量化、部署与精度验证，以及 LeRobot / ACT 边缘应用开发。',
-        '完成 RDK X5 小智 AI 协议验证与适配，跑通语音对话、天气和音乐搜索。',
-        '维护 RDK 中英文手册，整理资源与 FAQ；完成文档图片迁移，并提供离线下载和链接替换脚本。',
-        '参与创业森林、AdventureX、ROS 暑期学校及智能车省赛、国赛的技术支持与现场协作。'
-      ]
+    company: {
+      zh: '地平线 · 地瓜机器人 (D-Robotics)',
+      en: 'Horizon Robotics · D-Robotics'
     },
-    {
-      period: '2022.09',
-      title: '杭州电子科技大学',
-      role: '智能科学与技术 · 本科阶段',
-      details: [
-        '围绕机器视觉、深度学习、自动控制与智能机器人开展学习，将技术实践与智能车竞赛结合。',
-        '2024 年获校一等奖学金两次，2025 年获校二等奖学金一次。'
+    education: {
+      zh: '杭州电子科技大学 · 智能科学与技术',
+      en: 'Hangzhou Dianzi University · Intelligent Science & Technology'
+    },
+    location: {
+      zh: '南京，中国',
+      en: 'Nanjing, China'
+    },
+    badge: {
+      label: 'Ultralytics YOLO Contributor',
+      url: 'https://github.com/ultralytics/ultralytics/pull/24019'
+    },
+    links: {
+      github: 'https://github.com/maxma615',
+      email: 'machao04615@gmail.com',
+      bilibili: 'https://space.bilibili.com/1502198730',
+      forum: 'https://forum.d-robotics.cc/t/topic/31265',
+      homepage: 'https://maxma615.github.io/maxma615/'
+    },
+    about: {
+      zh: [
+        '我是 Max Ma，现任地平线-地瓜机器人（D-Robotics）开源技术生态专家，本科毕业于杭州电子科技大学智能科学与技术专业。',
+        '我专注于边缘计算与端侧 AI，核心工作围绕 BPU 模型量化与精度验证、视觉与具身智能模型在 RDK 硬件上的落地，以及面向 AI 编程 Agent 的开发者工具生态建设。近期我为 Ultralytics YOLO 贡献了原生 format=rdk 导出支持（PR #24019 已合入主干）。'
+      ],
+      en: [
+        'I am Max Ma, an Open Source Ecosystem Specialist at D-Robotics (Horizon Robotics), with a B.Eng. in Intelligent Science and Technology from Hangzhou Dianzi University.',
+        'I focus on Edge Computing and On-Device AI—covering BPU INT8 quantization and accuracy verification, deploying vision and embodied AI models on RDK hardware, and building developer tooling for AI coding agents. Recently, I contributed native format=rdk export support to Ultralytics YOLO (PR #24019 merged).'
       ]
     }
-  ],
-  achievements: [
-    { year: '2025.01', award: '全国三等奖', event: '全国大学生物理实验竞赛', detail: '同时获浙江省一等奖。' },
-    { year: '2024.12', award: '全国一等奖 · 第三名', event: '全国大学生智能车竞赛', detail: '5G 远程组。' },
-    { year: '2024.09', award: '全国一等奖 · 第三名', event: '全国大学生智能车竞赛', detail: '地平线智慧医疗组。' },
-    { year: '2023.08', award: '全国二等奖', event: '全国大学生机器人创意大赛', detail: '机器人竞赛实践。' }
-  ],
+  },
+  featuredContribution: {
+    status: 'Merged · 2026.12',
+    repo: 'ultralytics/ultralytics#24019',
+    url: 'https://github.com/ultralytics/ultralytics/pull/24019',
+    title: {
+      zh: 'Ultralytics YOLO · 原生 format=rdk 导出支持',
+      en: 'Ultralytics YOLO · Native format=rdk Export Support'
+    },
+    summary: {
+      zh: '面向 D-Robotics RDK X5 BPU 新增本地一键 INT8 量化编译导出（yolo export format=rdk），实现 body/tail ONNX 拆分与校准集成，覆盖 Detect / Segment / Pose / OBB / Classify / Semantic / Depth 共 7 类任务。',
+      en: 'Added one-command local INT8 compilation and calibration for D-Robotics RDK X5 BPU (yolo export format=rdk), implementing body/tail ONNX splitting across Detect, Segment, Pose, OBB, Classify, Semantic, and Depth.'
+    },
+    tags: ['Ultralytics YOLO', 'RDK X5 BPU', 'INT8 Quantization', 'ONNX']
+  },
   projects: [
     {
-      index: '01',
-      artwork: 'models',
-      title: 'RDK S100 Model Zoo',
-      repository: 'D-Robotics / rdk_model_zoo_s',
-      description: '参与 MobileNet、ResNet、EfficientNet-Lite 与 ByteTrack 的上库工作，编写量化部署说明与示例。',
-      outcome: '完成 ImageNet 验证集精度验证，补充 x86 与 S100 端推理验证脚本。',
-      role: '模型部署 · 2025',
-      tags: ['Computer Vision', 'BPU', 'ImageNet', 'Python'],
-      link: 'https://github.com/D-Robotics/rdk_model_zoo_s',
-      linkLabel: '查看参与的上游项目'
+      title: 'RDK Model Zoo & Web Model Catalog',
+      role: { zh: 'Maintainer', en: 'Maintainer' },
+      description: {
+        zh: 'D-Robotics 官方边缘 AI 模型库与 BPU 量化部署工作流，覆盖视觉、大模型、语音与 VLA；维护在线 Web Model Catalog、基准测试表与 CI 校验链路。',
+        en: 'Official Edge AI Model Zoo and BPU quantization workflows for D-Robotics RDK boards across vision, LLM, speech, and VLA, paired with an interactive Web Model Catalog.'
+      },
+      tags: ['Model Zoo', 'BPU', 'Quantization', 'Python / C++'],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/D-Robotics/rdk_model_zoo' },
+        { label: 'Web Catalog', url: 'https://d-robotics.github.io/rdk_model_zoo/' }
+      ]
     },
     {
-      index: '02',
-      artwork: 'quantization',
-      title: 'ACT 边缘部署',
-      repository: 'rdk_LeRobot_tools · D-Robotics fork',
-      description: '参与 RDK S100 上基于 LeRobot ACT 的叠衣服演示，协助打通量化、部署与验证流程并沉淀文档。',
-      outcome: '在 ROS 暑期学校支持 ACT 量化部署，验证 ONNX 与 HBM 模型的推理精度。',
-      role: '协作开发 · 2025',
-      tags: ['RDK S100', 'LeRobot', 'ACT', '模型量化'],
-      link: 'https://github.com/maxma615/rdk_LeRobot_tools',
-      linkLabel: '查看工具与部署文档'
+      title: 'RDK Agent Skills & Docs MCP',
+      role: { zh: 'Maintainer', en: 'Maintainer' },
+      description: {
+        zh: '面向 Claude Code、Codex、Cursor 等 AI 编程 Agent 的 98 项 RDK 技能中心，配合 rdk-docs-mcp 与量化实战课程仓库，帮助开发者快速完成板卡诊断与端侧部署。',
+        en: 'A 98-skill RDK Agent Skills hub for Claude Code, Codex, and Cursor, alongside rdk-docs-mcp and hands-on BPU/YOLO quantization courseware.'
+      },
+      tags: ['Agent Skills', 'MCP', 'AI Coding', 'Courseware'],
+      links: [
+        { label: 'rdk-skills', url: 'https://github.com/D-Robotics/rdk-skills' },
+        { label: 'rdk-docs-mcp', url: 'https://github.com/D-Robotics/rdk-docs-mcp' },
+        { label: 'course-demos', url: 'https://github.com/D-Robotics/rdk-course-demos' }
+      ]
     },
     {
-      index: '03',
-      artwork: 'docs',
-      title: 'RDK 节点与开发者文档',
-      repository: 'nodehub_YOLO · nodehub_asr · nodehub_tts',
-      description: '为 RDK 视觉和语音节点整理安装、部署与使用指南，帮助开发者把模型接入实际应用。',
-      outcome: '维护中英文技术文档，整理常见问题与部署步骤，并参与开发者活动现场支持。',
-      role: '开发者文档 · 2025',
-      tags: ['RDK', 'ROS 2', 'YOLO', 'Docs'],
-      link: 'https://github.com/maxma615/nodehub_YOLO',
-      linkLabel: '查看节点文档'
+      title: 'YOLO26 Vision Lab (Detect · Track · Depth)',
+      role: { zh: 'Author', en: 'Author' },
+      description: {
+        zh: '运行于单块 RDK S100P 的原生 C++17 双模型视觉管线，共享 BPU 调度器完成 YOLO26 目标检测与单目深度估计，结合 CPU ByteTrack 追踪与零构建实时 Web 仪表盘。',
+        en: 'Native C++17 dual-model vision pipeline on a single RDK S100P sharing the BPU scheduler for YOLO26 detection and monocular depth, paired with CPU ByteTrack and a live browser dashboard.'
+      },
+      tags: ['C++17', 'RDK S100P', 'YOLO26', 'ByteTrack'],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/maxma615/yolo26-detect-depth-demo' }
+      ]
     },
     {
-      index: '04',
-      artwork: 'vision',
-      title: '赛道视觉事件分析',
-      repository: 'racing_vision_ai',
-      description: '接收 ROS 2 赛道信号，在指定状态采集图像，调用视觉语言模型完成图像理解。',
-      outcome: '将事件触发、相机图像与模型分析接入机器人工作流。',
-      role: '开源项目',
-      tags: ['ROS 2', 'Python', 'VLM'],
-      link: 'https://github.com/maxma615/racing_vision_ai',
-      linkLabel: '查看项目源码'
-    }
-  ],
-  // Add only articles whose authorship and original links have been confirmed.
-  articles: [
-    {
-      title: '一文带你完成20届智能车备赛',
-      date: '2025-07-01',
-      platform: '地瓜机器人论坛',
-      summary: '从 RDK X3 / X5 和 ROS 2 环境准备出发，整理巡线、避障、扫码与远程控制的实现思路，以及模型部署和现场调试中的注意事项。',
-      tags: ['RDK', 'ROS 2', '智能车'],
-      url: 'https://forum.d-robotics.cc/t/topic/31265'
+      title: 'LeRobot ACT on RDK & ROS 2 Vision',
+      role: { zh: 'Contributor / Author', en: 'Contributor / Author' },
+      description: {
+        zh: '参与 RDK S100 上 LeRobot ACT 叠衣服策略的量化导出与 BPU 部署工具链，以及基于 ROS 2 信号触发与视觉大模型的赛道事件分析管线。',
+        en: 'Contributed RDK S100 BPU quantization and deployment tooling for LeRobot ACT policies on SO100 arms, plus a ROS 2 vision event pipeline integrating VLM inference.'
+      },
+      tags: ['LeRobot / ACT', 'ROS 2', 'BPU', 'VLM'],
+      links: [
+        { label: 'rdk_LeRobot_tools', url: 'https://github.com/maxma615/rdk_LeRobot_tools' },
+        { label: 'racing_vision_ai', url: 'https://github.com/maxma615/racing_vision_ai' }
+      ]
     }
   ],
   skills: [
-    { label: '开发与协作', items: ['Python · Linux', 'ROS / ROS 2', 'Git · Markdown', 'C / C++（基础）'] },
-    { label: '模型与边缘计算', items: ['RDK 模型量化与部署', 'BPU 推理 · 精度验证', '计算机视觉', 'LeRobot / ACT 应用实践', 'PyTorch（基础）'] },
-    { label: '文档与支持', items: ['中英文技术文档维护', '问题复现与排查', '开发者培训与社区支持', '竞赛与活动现场协作'] }
+    {
+      category: { zh: '模型与端侧部署', en: 'Edge AI & Models' },
+      items: ['Ultralytics YOLO', 'PyTorch', 'ONNX', 'RDK BPU INT8 量化', '精度验证与调优', 'LeRobot / ACT']
+    },
+    {
+      category: { zh: '开发与机器人', en: 'Languages & Robotics' },
+      items: ['Python', 'C / C++17', 'Linux / Shell', 'ROS / ROS 2', 'RDK X5 / S100', 'STM32']
+    },
+    {
+      category: { zh: '开源与开发者工具', en: 'Tooling & Ecosystem' },
+      items: ['Agent Skills', 'MCP', 'Git / GitHub Actions', 'Model Zoo', '中英文技术文档']
+    }
+  ],
+  experience: [
+    {
+      period: { zh: '2026 — 现在', en: '2026 — Present' },
+      org: { zh: '地平线 · 地瓜机器人 (D-Robotics)', en: 'Horizon Robotics · D-Robotics' },
+      role: { zh: '开源技术生态专家', en: 'Open Source Ecosystem Specialist' },
+      summary: {
+        zh: '负责 RDK Model Zoo、RDK Agent Skills 与上游开源生态集成（含 Ultralytics YOLO format=rdk 导出支持）。',
+        en: 'Driving RDK Model Zoo, RDK Agent Skills, and upstream open-source integrations including Ultralytics YOLO format=rdk.'
+      }
+    },
+    {
+      period: { zh: '2025', en: '2025' },
+      org: { zh: '地瓜机器人 D-Robotics · 开发者生态部', en: 'D-Robotics · Developer Ecosystem' },
+      role: { zh: '机器人应用开发实习生', en: 'Robotics Application Engineering Intern' },
+      summary: {
+        zh: '参与 RDK S100 模型量化与精度验证、LeRobot ACT 边缘部署、RDK X5 小智 AI 适配与中英文文档维护。',
+        en: 'Worked on RDK S100 quantization & accuracy validation, LeRobot ACT deployment, RDK X5 voice adaptation, and developer docs.'
+      }
+    },
+    {
+      period: { zh: '2022 — 2026', en: '2022 — 2026' },
+      org: { zh: '杭州电子科技大学', en: 'Hangzhou Dianzi University' },
+      role: { zh: '智能科学与技术 · 本科', en: 'B.Eng. in Intelligent Science & Technology' },
+      summary: {
+        zh: '围绕机器视觉、深度学习与智能机器人开展实践；获校一等奖学金两次（2024）、校二等奖学金一次（2025）。',
+        en: 'Focused on computer vision, deep learning, and robotics; awarded First-Class Scholarship twice (2024) and Second-Class Scholarship (2025).'
+      }
+    }
+  ],
+  awards: [
+    {
+      date: '2024.12',
+      event: { zh: '全国大学生智能车竞赛（5G 远程组）', en: 'National Smart Car Competition (5G Remote)' },
+      result: { zh: '全国一等奖 · 第 3 名', en: 'National 1st Prize (3rd Place)' }
+    },
+    {
+      date: '2024.09',
+      event: { zh: '全国大学生智能车竞赛（地平线智慧医疗组）', en: 'National Smart Car Competition (Smart Medical)' },
+      result: { zh: '全国一等奖 · 第 3 名', en: 'National 1st Prize (3rd Place)' }
+    },
+    {
+      date: '2025.01',
+      event: { zh: '全国大学生物理实验竞赛', en: 'National Physics Experiment Competition' },
+      result: { zh: '全国三等奖 · 浙江省一等奖', en: 'National 3rd / Zhejiang 1st Prize' }
+    },
+    {
+      date: '2023.08',
+      event: { zh: '全国大学生机器人创意大赛', en: 'National Robot Innovation Competition' },
+      result: { zh: '全国二等奖', en: 'National 2nd Prize' }
+    }
+  ],
+  writing: [
+    {
+      date: '2025.07',
+      platform: { zh: '地瓜机器人论坛', en: 'D-Robotics Forum' },
+      title: {
+        zh: '一文带你完成20届智能车备赛',
+        en: 'A Practical Guide to the 20th National Smart Car Competition'
+      },
+      url: 'https://forum.d-robotics.cc/t/topic/31265'
+    }
   ]
 };
