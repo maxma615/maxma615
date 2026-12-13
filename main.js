@@ -2,15 +2,13 @@ import { portfolioData } from './data.js';
 
 const UI_STRINGS = {
   zh: {
-    navAbout: '关于',
-    navOss: '开源贡献',
-    navProjects: '项目',
+    navAbout: '简介',
+    navProjects: '开源与项目',
     navSkills: '技术栈',
     navExp: '经历与荣誉',
     forumLabel: '地瓜论坛',
-    aboutHeading: '关于我',
-    ossHeading: '核心开源贡献',
-    projectsHeading: '代表项目',
+    aboutHeading: '简介',
+    projectsHeading: '开源与项目',
     skillsHeading: '技术栈',
     expHeading: '经历与荣誉',
     writingPrefix: '技术分享',
@@ -19,14 +17,12 @@ const UI_STRINGS = {
   },
   en: {
     navAbout: 'About',
-    navOss: 'Open Source',
     navProjects: 'Projects',
     navSkills: 'Tech Stack',
     navExp: 'Experience',
     forumLabel: 'Forum',
     aboutHeading: 'About',
-    ossHeading: 'Highlighted Contribution',
-    projectsHeading: 'Selected Projects',
+    projectsHeading: 'Open Source & Projects',
     skillsHeading: 'Tech Stack',
     expHeading: 'Experience & Honors',
     writingPrefix: 'Writing',
@@ -42,7 +38,7 @@ function getInitialLang() {
     const saved = localStorage.getItem('maxma615-lang');
     if (saved === 'zh' || saved === 'en') return saved;
   } catch {}
-  return navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'zh';
+  return 'zh';
 }
 
 function getInitialTheme() {
@@ -88,7 +84,7 @@ function render(lang) {
   const langBtn = document.getElementById('lang-toggle');
   if (langBtn) langBtn.textContent = dict.langBtn;
 
-  const { profile, featuredContribution, projects, skills, experience, awards, writing, asOf } = portfolioData;
+  const { profile, projects, skills, experience, awards, writing, asOf } = portfolioData;
 
   document.getElementById('profile-name').textContent = profile.name;
   document.getElementById('profile-role').textContent = profile.role[lang];
@@ -99,28 +95,6 @@ function render(lang) {
   const aboutBody = document.getElementById('about-body');
   aboutBody.replaceChildren(...profile.about[lang].map((text) => el('p', '', text)));
 
-  // Featured Upstream Contribution
-  const ossContainer = document.getElementById('oss-card');
-  const ossCard = el('article', 'oss-highlight');
-  const ossTop = el('div', 'oss-top');
-  const ossTitleRow = el('div', 'oss-title-row');
-  ossTitleRow.append(
-    el('span', 'status-badge', featuredContribution.status),
-    el('h3', 'oss-title', featuredContribution.title[lang])
-  );
-  const ossLink = el('a', 'oss-repo', `${featuredContribution.repo} ↗`);
-  ossLink.href = featuredContribution.url;
-  ossLink.target = '_blank';
-  ossLink.rel = 'noreferrer';
-  ossTop.append(ossTitleRow, ossLink);
-
-  const ossTags = el('div', 'tag-row');
-  featuredContribution.tags.forEach((tag) => ossTags.append(el('span', 'tag', tag)));
-
-  ossCard.append(ossTop, el('p', 'oss-summary', featuredContribution.summary[lang]), ossTags);
-  ossContainer.replaceChildren(ossCard);
-
-  // Selected Projects
   const projectsList = document.getElementById('projects-list');
   projectsList.replaceChildren(
     ...projects.map((project) => {
@@ -150,7 +124,6 @@ function render(lang) {
     })
   );
 
-  // Tech Stack
   const skillsList = document.getElementById('skills-list');
   skillsList.replaceChildren(
     ...skills.map((group) => {
@@ -162,7 +135,6 @@ function render(lang) {
     })
   );
 
-  // Experience
   const expList = document.getElementById('experience-list');
   expList.replaceChildren(
     ...experience.map((item) => {
@@ -179,7 +151,6 @@ function render(lang) {
     })
   );
 
-  // Awards
   const awardsList = document.getElementById('awards-list');
   awardsList.replaceChildren(
     ...awards.map((award) => {
@@ -193,7 +164,6 @@ function render(lang) {
     })
   );
 
-  // Writing
   const writingList = document.getElementById('writing-list');
   writingList.replaceChildren(
     ...writing.map((post) => {

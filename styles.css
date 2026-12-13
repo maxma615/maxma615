@@ -229,25 +229,6 @@ code {
   color: var(--text-muted);
 }
 
-.contributor-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-}
-
-.contributor-pill:hover {
-  text-decoration: none;
-  filter: brightness(0.95);
-}
-
 .meta-list {
   list-style: none;
   margin: 0;
@@ -323,67 +304,6 @@ code {
 
 .prose p:last-child {
   margin-bottom: 0;
-  color: var(--text-muted);
-}
-
-/* Highlighted Open Source Card */
-.oss-highlight {
-  padding: 16px 18px;
-  border-radius: var(--radius);
-  border: 1px solid var(--accent-border);
-  background: var(--bg-subtle);
-}
-
-.oss-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.oss-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--accent);
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] .status-badge {
-  color: #062820;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .status-badge {
-    color: #062820;
-  }
-}
-
-.oss-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.oss-repo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.oss-summary {
-  margin: 0 0 10px;
-  font-size: 14px;
   color: var(--text-muted);
 }
 

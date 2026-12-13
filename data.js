@@ -19,10 +19,6 @@ export const portfolioData = {
       zh: '南京，中国',
       en: 'Nanjing, China'
     },
-    badge: {
-      label: 'Ultralytics YOLO Contributor',
-      url: 'https://github.com/ultralytics/ultralytics/pull/24019'
-    },
     links: {
       github: 'https://github.com/maxma615',
       email: 'machao04615@gmail.com',
@@ -32,28 +28,14 @@ export const portfolioData = {
     },
     about: {
       zh: [
-        '我是 Max Ma，现任地平线-地瓜机器人（D-Robotics）开源技术生态专家，本科毕业于杭州电子科技大学智能科学与技术专业。',
-        '我专注于边缘计算与端侧 AI，核心工作围绕 BPU 模型量化与精度验证、视觉与具身智能模型在 RDK 硬件上的落地，以及面向 AI 编程 Agent 的开发者工具生态建设。近期我为 Ultralytics YOLO 贡献了原生 format=rdk 导出支持（PR #24019 已合入主干）。'
+        '地平线-地瓜机器人（D-Robotics）开源技术生态专家，本科毕业于杭州电子科技大学智能科学与技术专业。',
+        '专注边缘计算与端侧 AI，围绕 BPU 模型量化与精度验证、视觉与具身智能模型端侧部署，以及面向 AI 编程 Agent 的开发者工具生态开展工程与开源实践。'
       ],
       en: [
-        'I am Max Ma, an Open Source Ecosystem Specialist at D-Robotics (Horizon Robotics), with a B.Eng. in Intelligent Science and Technology from Hangzhou Dianzi University.',
-        'I focus on Edge Computing and On-Device AI—covering BPU INT8 quantization and accuracy verification, deploying vision and embodied AI models on RDK hardware, and building developer tooling for AI coding agents. Recently, I contributed native format=rdk export support to Ultralytics YOLO (PR #24019 merged).'
+        'Open Source Ecosystem Specialist at D-Robotics (Horizon Robotics), B.Eng. in Intelligent Science and Technology from Hangzhou Dianzi University.',
+        'Focused on Edge Computing and On-Device AI—covering BPU INT8 quantization and accuracy verification, deploying vision and embodied AI models on RDK hardware, and building developer tooling for AI coding agents.'
       ]
     }
-  },
-  featuredContribution: {
-    status: 'Merged · 2026.12',
-    repo: 'ultralytics/ultralytics#24019',
-    url: 'https://github.com/ultralytics/ultralytics/pull/24019',
-    title: {
-      zh: 'Ultralytics YOLO · 原生 format=rdk 导出支持',
-      en: 'Ultralytics YOLO · Native format=rdk Export Support'
-    },
-    summary: {
-      zh: '面向 D-Robotics RDK X5 BPU 新增本地一键 INT8 量化编译导出（yolo export format=rdk），实现 body/tail ONNX 拆分与校准集成，覆盖 Detect / Segment / Pose / OBB / Classify / Semantic / Depth 共 7 类任务。',
-      en: 'Added one-command local INT8 compilation and calibration for D-Robotics RDK X5 BPU (yolo export format=rdk), implementing body/tail ONNX splitting across Detect, Segment, Pose, OBB, Classify, Semantic, and Depth.'
-    },
-    tags: ['Ultralytics YOLO', 'RDK X5 BPU', 'INT8 Quantization', 'ONNX']
   },
   projects: [
     {
@@ -81,6 +63,18 @@ export const portfolioData = {
         { label: 'rdk-skills', url: 'https://github.com/D-Robotics/rdk-skills' },
         { label: 'rdk-docs-mcp', url: 'https://github.com/D-Robotics/rdk-docs-mcp' },
         { label: 'course-demos', url: 'https://github.com/D-Robotics/rdk-course-demos' }
+      ]
+    },
+    {
+      title: 'Ultralytics YOLO · format=rdk',
+      role: { zh: 'Contributor', en: 'Contributor' },
+      description: {
+        zh: '向 Ultralytics YOLO 贡献 RDK X5 BPU 原生导出支持（PR #24019 已合并），实现本地一键 INT8 量化编译与 body/tail ONNX 拆分，覆盖检测、分割、姿态、OBB、分类与深度等任务。',
+        en: 'Contributed native format=rdk export support to Ultralytics YOLO (PR #24019 merged), enabling local one-command INT8 compilation and body/tail ONNX splitting for D-Robotics RDK X5 BPU.'
+      },
+      tags: ['Ultralytics YOLO', 'RDK X5 BPU', 'INT8 Quantization', 'ONNX'],
+      links: [
+        { label: 'PR #24019', url: 'https://github.com/ultralytics/ultralytics/pull/24019' }
       ]
     },
     {
@@ -129,8 +123,8 @@ export const portfolioData = {
       org: { zh: '地平线 · 地瓜机器人 (D-Robotics)', en: 'Horizon Robotics · D-Robotics' },
       role: { zh: '开源技术生态专家', en: 'Open Source Ecosystem Specialist' },
       summary: {
-        zh: '负责 RDK Model Zoo、RDK Agent Skills 与上游开源生态集成（含 Ultralytics YOLO format=rdk 导出支持）。',
-        en: 'Driving RDK Model Zoo, RDK Agent Skills, and upstream open-source integrations including Ultralytics YOLO format=rdk.'
+        zh: '负责 RDK Model Zoo、RDK Agent Skills 与上游开源生态集成。',
+        en: 'Driving RDK Model Zoo, RDK Agent Skills, and upstream open-source ecosystem integrations.'
       }
     },
     {

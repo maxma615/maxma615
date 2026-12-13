@@ -5,35 +5,37 @@ import { portfolioData } from '../data.js';
 
 test('editable portfolio content source exists and exports core sections', async () => {
   await assert.doesNotReject(access(new URL('../data.js', import.meta.url)));
-  for (const field of ['profile', 'featuredContribution', 'projects', 'skills', 'experience', 'awards', 'writing']) {
+  for (const field of ['profile', 'projects', 'skills', 'experience', 'awards', 'writing']) {
     assert.ok(portfolioData[field], `missing field: ${field}`);
   }
   assert.equal(portfolioData.profile.name, 'Max Ma');
   assert.equal(portfolioData.profile.links.email, 'machao04615@gmail.com');
   assert.equal(portfolioData.profile.links.bilibili, 'https://space.bilibili.com/1502198730');
-  assert.match(portfolioData.featuredContribution.url, /ultralytics\/ultralytics\/pull\/24019/);
+  assert.ok(
+    portfolioData.projects.some((p) => p.links.some((l) => l.url.includes('ultralytics/ultralytics/pull/24019')))
+  );
 });
 
-test('public files identify Max Ma consistently without leaking private name', async () => {
+test('public files use neutral profile phrasing without leaking private name', async () => {
   const data = await readFile(new URL('../data.js', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   for (const content of [data, html, readme]) {
     assert.match(content, /Max Ma/);
     assert.doesNotMatch(content, /马超/);
+    assert.doesNotMatch(content, /我是|我专注|我为|关于我|Hi, I'm|I am Max|I focus/);
   }
 });
 
 test('index.html contains minimal layout sections, controls, and contact links', async () => {
   const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(page, /<meta name="color-scheme" content="light dark" \/>/);
-  for (const id of ['about', 'opensource', 'projects', 'skills', 'experience', 'lang-toggle', 'theme-toggle']) {
+  for (const id of ['about', 'projects', 'skills', 'experience', 'lang-toggle', 'theme-toggle']) {
     assert.match(page, new RegExp(`id="${id}"`));
   }
   assert.match(page, /avatars\.githubusercontent\.com\/u\/104949824/);
   assert.match(page, /mailto:machao04615@gmail\.com/);
   assert.match(page, /https:\/\/space\.bilibili\.com\/1502198730/);
-  assert.match(page, /https:\/\/github\.com\/ultralytics\/ultralytics\/pull\/24019/);
 });
 
 test('styles.css supports responsive layout, dark mode, and reduced motion', async () => {
@@ -43,7 +45,7 @@ test('styles.css supports responsive layout, dark mode, and reduced motion', asy
   assert.match(css, /prefers-reduced-motion/);
 });
 
-test('profile README highlights Ultralytics PR, tech stack, projects, and contact links', async () => {
+test('profile README lists tech stack, projects, and contact links', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   for (const needle of [
     'https://maxma615.github.io/maxma615/',
